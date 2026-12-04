@@ -70,28 +70,32 @@
 
         /* 手機版專屬微調：避免擁擠 */
         @media (max-width: 768px) {
-            .navbar { padding: 0.8rem 1.2rem; }
-            .logo-area h1 { font-size: 1.15rem; letter-spacing: 2px; }
-            .logo-area span { font-size: 0.6rem; letter-spacing: 1px; }
-            .nav-right { gap: 14px; }
-            .social-links { display: none; }
+            .navbar { padding: 0.7rem 0.9rem; }
+            .logo-area h1 { font-size: 1.05rem; letter-spacing: 1.5px; }
+            .logo-area span { font-size: 0.55rem; letter-spacing: 0.5px; }
+            .nav-right { gap: 10px; }
+            .social-links { 
+                display: flex; 
+                gap: 8px; 
+                padding-right: 10px; 
+            }
+            .social-links a { font-size: 0.95rem; }
             .lang-btn { 
                 white-space: nowrap; 
-                font-size: 0.9rem; 
+                font-size: 0.85rem; 
                 font-weight: 600; 
                 color: var(--dark-blue); 
                 text-decoration: none; 
                 border: 1px solid var(--main-gold);
-                padding: 2px 8px;
+                padding: 2px 7px;
                 border-radius: 4px;
             }
-            .hamburger { width: 22px; height: 14px; }
+            .hamburger { width: 20px; height: 14px; }
             .hero { padding: 120px 20px; min-height: 480px; }
             .hero h2 { font-size: 1.9rem; letter-spacing: 1px; line-height: 1.35; margin-bottom: 15px; }
             .hero p { font-size: 0.95rem; line-height: 1.6; }
         }
-
-
+        
         /* --- Hero --- */
         .hero { 
             background: linear-gradient(rgba(26, 42, 58, 0.4), rgba(26, 42, 58, 0.6)), 

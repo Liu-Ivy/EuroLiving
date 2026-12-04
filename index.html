@@ -84,14 +84,32 @@
         .close-btn { position: absolute; top: 25px; right: 35px; color: white; font-size: 3rem; cursor: pointer; }
 
         /* 手機版專屬微調：避免擁擠 */
+                /* 手機版專屬微調：避免擁擠 */
         @media (max-width: 768px) {
-            .navbar { padding: 0.8rem 1rem; }
-            .logo-area h1 { font-size: 1.2rem; letter-spacing: 2px; }
-            .logo-area span { font-size: 0.65rem; letter-spacing: 1px; }
-            .nav-right { gap: 12px; }
-            .social-links { gap: 10px; padding-right: 12px; }
-            .social-links a { font-size: 1rem; }
-            .hamburger { width: 22px; height: 14px; }
+            .navbar { padding: 0.7rem 0.9rem; }
+            .logo-area h1 { font-size: 1.05rem; letter-spacing: 1.5px; }
+            .logo-area span { font-size: 0.55rem; letter-spacing: 0.5px; }
+            .nav-right { gap: 10px; }
+            .social-links { 
+                display: flex; 
+                gap: 8px; 
+                padding-right: 10px; 
+            }
+            .social-links a { font-size: 0.95rem; }
+            .lang-btn { 
+                white-space: nowrap; 
+                font-size: 0.85rem; 
+                font-weight: 600; 
+                color: var(--dark-blue); 
+                text-decoration: none; 
+                border: 1px solid var(--main-gold);
+                padding: 2px 7px;
+                border-radius: 4px;
+            }
+            .hamburger { width: 20px; height: 14px; }
+            .hero { padding: 120px 20px; min-height: 480px; }
+            .hero h2 { font-size: 1.9rem; letter-spacing: 1px; line-height: 1.35; margin-bottom: 15px; }
+            .hero p { font-size: 0.95rem; line-height: 1.6; }
         }
 
         /* --- Hero --- */

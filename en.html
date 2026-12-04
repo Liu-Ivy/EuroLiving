@@ -525,8 +525,8 @@
         a.onclick = () => myNav.classList.remove('active');
     });
 
-    function toggleCard(cardElement) {
-        if (event.target.closest('a')) return;
+    function toggleCard(cardElement, e) {
+        if (e && e.target.closest('a')) return;
         cardElement.classList.toggle('active');
         const btn = cardElement.querySelector('.expand-btn');
         if (btn && btn.tagName.toLowerCase() !== 'a') {
@@ -535,3 +535,6 @@
             btn.innerHTML = isExpanded ? `Hide Details <i class="fas fa-chevron-up"></i>` : `${originalText} <i class="fas fa-chevron-down"></i>`;
         }
     }
+</script>
+</body>
+</html>

@@ -25,6 +25,7 @@
         }
 
         /* --- 導覽列 --- */
+                /* --- 導覽列 --- */
         .navbar { 
             background: var(--white); 
             padding: 0.8rem 2rem; 
@@ -65,17 +66,29 @@
         .nav-overlay.active { right: 0; }
         .nav-overlay a { color: white; text-decoration: none; font-size: 1.8rem; margin: 15px 0; font-weight: 300; letter-spacing: 4px; }
         .nav-overlay a:hover { color: var(--main-gold); }
-        .close-btn { position: absolute; top: 25px; right: 35px; color: white; font-size: 3rem; cursor:         /* 手機版專屬微調：避免擁擠與優化主視覺標題 */
-        
+        .close-btn { position: absolute; top: 25px; right: 35px; color: white; font-size: 3rem; cursor: pointer; }
+
         /* 手機版專屬微調：避免擁擠 */
         @media (max-width: 768px) {
-            .navbar { padding: 0.8rem 1rem; }
-            .logo-area h1 { font-size: 1.2rem; letter-spacing: 2px; }
-            .logo-area span { font-size: 0.65rem; letter-spacing: 1px; }
-            .nav-right { gap: 12px; }
-            .social-links { gap: 10px; padding-right: 12px; }
-            .social-links a { font-size: 1rem; }
+            .navbar { padding: 0.8rem 1.2rem; }
+            .logo-area h1 { font-size: 1.15rem; letter-spacing: 2px; }
+            .logo-area span { font-size: 0.6rem; letter-spacing: 1px; }
+            .nav-right { gap: 14px; }
+            .social-links { display: none; }
+            .lang-btn { 
+                white-space: nowrap; 
+                font-size: 0.9rem; 
+                font-weight: 600; 
+                color: var(--dark-blue); 
+                text-decoration: none; 
+                border: 1px solid var(--main-gold);
+                padding: 2px 8px;
+                border-radius: 4px;
+            }
             .hamburger { width: 22px; height: 14px; }
+            .hero { padding: 120px 20px; min-height: 480px; }
+            .hero h2 { font-size: 1.9rem; letter-spacing: 1px; line-height: 1.35; margin-bottom: 15px; }
+            .hero p { font-size: 0.95rem; line-height: 1.6; }
         }
 
 
@@ -224,7 +237,7 @@
 
 <section class="hero">
     <div class="hero-content">
-        <h2>Make Spain Fell Like Home</h2>
+        <h2>Make Spain Feel Like Home</h2>
         <p>Professional, Trustworthy, One-Stop Local Relocation Support</p>
         <a href="mailto:info@euroliving.net" class="cta-btn" style="display:inline-block; background: var(--main-gold); color: white; padding: 18px 50px; text-decoration: none; border-radius: 50px; font-weight: bold; margin-top: 30px;">Book an Expert Consultation Now</a>
     </div>
@@ -453,7 +466,6 @@
                 <div class="card-content">
                     <h3>Essential Spain Landing Guide</h3>
                     <p class="service-intro">Insights from our most popular Vocus Salon articles! A complete breakdown of 2026 residency, Empadronamiento, and the latest administrative procedures to help you avoid common rejection traps.</p>
-                    </p>
                     <a href="https://vocus.cc/salon/698d65fffd897800013c734d" target="_blank" class="expand-btn">Read Article <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
             </div>
@@ -462,7 +474,6 @@
                 <div class="card-content">
                     <h3>Local Life & Relocation Guide</h3>
                     <p class="service-intro">First-hand observations from Barcelona to Madrid. Sharing authentic Spanish cultural integration, everyday rental details, and the journey of building a stable, long-term life in Europe.</p>
-                    </p>
                     <a href="https://vocus.cc/salon/698d65fffd897800013c734d" target="_blank" class="expand-btn">Read Article <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
             </div>
@@ -490,7 +501,6 @@
                 <div class="card-content">
                     <h3>Must-Know Spain Residency Tips</h3>
                     <p class="service-intro">Stay updated on the 2026 administrative procedures and document details to steer clear of common application mistakes.</p>
-                    </p>
                     <a href="https://www.instagram.com/p/DXD595JAVna/" target="_blank" class="expand-btn">Read Post <i class="fab fa-instagram"></i></a>
                 </div>
             </div>
@@ -500,7 +510,6 @@
                 <div class="card-content">
                     <h3>Our Core Service Philosophy</h3>
                     <p class="service-intro">An in-depth look at the warmth behind Euro Living's local support and why we can be your most reliable anchor abroad.</p>
-                    </p>
                     <a href="https://www.threads.net/@euroliving.tw/post/DXF1hbDD3yM" target="_blank" class="expand-btn">Read Post <i class="fab fa-threads"></i></a>
                 </div>
             </div>
@@ -524,8 +533,8 @@
         a.onclick = () => myNav.classList.remove('active');
     });
 
-    function toggleCard(cardElement, e) {
-        if (e && e.target.closest('a')) return;
+    function toggleCard(cardElement) {
+        if (event.target.closest('a')) return;
         cardElement.classList.toggle('active');
         const btn = cardElement.querySelector('.expand-btn');
         if (btn && btn.tagName.toLowerCase() !== 'a') {

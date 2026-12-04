@@ -25,7 +25,6 @@
         }
 
         /* --- 導覽列 --- */
-                /* --- 導覽列 --- */
         .navbar { 
             background: var(--white); 
             padding: 0.8rem 2rem; 
@@ -66,17 +65,35 @@
         .nav-overlay.active { right: 0; }
         .nav-overlay a { color: white; text-decoration: none; font-size: 1.8rem; margin: 15px 0; font-weight: 300; letter-spacing: 4px; }
         .nav-overlay a:hover { color: var(--main-gold); }
-        .close-btn { position: absolute; top: 25px; right: 35px; color: white; font-size: 3rem; cursor: pointer; }
-
-        /* 手機版專屬微調：避免擁擠 */
+        .close-btn { position: absolute; top: 25px; right: 35px; color: white; font-size: 3rem; cursor:         /* 手機版專屬微調：避免擁擠與優化主視覺標題 */
+        
         @media (max-width: 768px) {
-            .navbar { padding: 0.8rem 1rem; }
-            .logo-area h1 { font-size: 1.2rem; letter-spacing: 2px; }
-            .logo-area span { font-size: 0.65rem; letter-spacing: 1px; }
-            .nav-right { gap: 12px; }
-            .social-links { gap: 10px; padding-right: 12px; }
-            .social-links a { font-size: 1rem; }
+            .navbar { padding: 0.8rem 1.2rem; }
+            .logo-area h1 { font-size: 1.15rem; letter-spacing: 2px; }
+            .logo-area span { font-size: 0.6rem; letter-spacing: 1px; }
+            .nav-right { gap: 14px; }
+            .social-links { display: none; } /* 手機版頂部隱藏社群圖示，讓導覽列保持清爽呼吸感 */
+            .lang-btn { 
+                white-space: nowrap; 
+                font-size: 0.9rem; 
+                font-weight: 600; 
+                color: var(--dark-blue); 
+                text-decoration: none; 
+                border: 1px solid var(--main-gold);
+                padding: 2px 8px;
+                border-radius: 4px;
+            }
             .hamburger { width: 22px; height: 14px; }
+
+            /* 手機版 Hero 區塊與主標題排版優化 */
+            .hero { padding: 120px 20px; min-height: 480px; }
+            .hero h2 { 
+                font-size: 1.9rem; 
+                letter-spacing: 1px; 
+                line-height: 1.35; 
+                margin-bottom: 15px; 
+            }
+            .hero p { font-size: 0.95rem; line-height: 1.6; }
         }
 
 
@@ -205,7 +222,7 @@
             <a href="https://www.instagram.com/euroliving.tw" target="_blank" title="Instagram" class="icon-ig"><i class="fa-brands fa-instagram"></i></a>
             <a href="https://www.threads.net/@euroliving.tw" target="_blank" title="Threads" class="icon-th"><i class="fa-brands fa-threads"></i></a>
         </div>
-        <a href="index.html" class="lang-btn">繁中</a>
+        <a href="index.html" class="lang-btn">繁</a>
         <div class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></div>
     </div>
 </nav>

@@ -25,7 +25,6 @@
         }
 
         /* --- 導覽列 --- */
-                /* --- 導覽列 --- */
         .navbar { 
             background: var(--white); 
             padding: 0.8rem 2rem; 
@@ -54,6 +53,22 @@
         .social-links a.icon-ig   { color: #E4405F; }      /* Instagram 官方粉紅 */
         .social-links a.icon-th   { color: #101010; }      /* Threads 官方極致黑 */
 
+        .lang-btn {
+         color: var(--dark-blue);
+         text-decoration: none;
+         font-size: 0.85rem;
+         font-weight: 700;
+         padding: 4px 12px;
+         border: 1px solid var(--main-gold);
+         border-radius: 20px;
+         transition: 0.3s;
+         letter-spacing: 1px;
+         }
+        .lang-btn:hover {
+         background: var(--main-gold);
+         color: var(--white);
+         }
+        
         .hamburger { cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; width: 26px; height: 16px; flex-shrink: 0; }
         .hamburger span { display: block; width: 100%; height: 2px; background-color: var(--dark-blue); border-radius: 4px; }
 
@@ -78,7 +93,6 @@
             .social-links a { font-size: 1rem; }
             .hamburger { width: 22px; height: 14px; }
         }
-
 
         /* --- Hero --- */
         .hero { 
@@ -205,6 +219,7 @@
             <a href="https://www.instagram.com/euroliving.tw" target="_blank" title="Instagram" class="icon-ig"><i class="fa-brands fa-instagram"></i></a>
             <a href="https://www.threads.net/@euroliving.tw" target="_blank" title="Threads" class="icon-th"><i class="fa-brands fa-threads"></i></a>
         </div>
+        <a href="en.html" class="lang-btn">EN</a>
         <div class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></div>
     </div>
 </nav>

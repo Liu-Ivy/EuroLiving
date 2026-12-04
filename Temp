@@ -1,178 +1,536 @@
-<style>
-    /* 修正 1: 讓標題下劃線更優雅，增加間距 */
-    .section-title h2 { 
-        font-size: 2.2rem; 
-        position: relative; 
-        display: inline-block; 
-        padding-bottom: 25px; /* 增加文字與線的距離 */
-        margin-bottom: 20px;
-    }
-    .section-title h2::after { 
-        content: ''; 
-        width: 60px; 
-        height: 3px; 
-        background: var(--main-gold); 
-        position: absolute; 
-        bottom: 0; 
-        left: 50%; 
-        transform: translateX(-50%); 
-    }
-
-    /* 修正 2: 專業服務內容的 2x2 佈局優化 */
-    .services-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr); /* 強制兩兩一排 */
-        gap: 30px;
-    }
-
-    /* 手機版自動切換回一排 */
-    @media (max-width: 768px) {
-        .services-grid {
-            grid-template-columns: 1fr;
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euro Living 歐洲安居家 | 西班牙專業安家落地服務</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root { 
+            --main-gold: #c5a059; 
+            --dark-blue: #1a2a3a; 
+            --soft-bg: #fdfaf5; 
+            --champagne: #f7f1e3; /* 輕盈的香檳色，取代深藍色 */
+            --white: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
         }
-    }
 
-    /* 統一卡片圖片比例 */
-    .card-img {
-        position: relative;
-        width: 100%;
-        height: 240px;
-        background-size: cover;
-        background-position: center;
-    }
-</style>
-
-<!-- 適合這樣的您 -->
-<section class="section-light" id="target-audience">
-    <div class="container">
-        <div class="section-title">
-            <h2>適合這樣的您</h2>
-            <p style="color: var(--text-muted); margin-top: 10px; margin-bottom: 60px;">量身打造的在地支援方案</p>
-        </div>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         
-        <div class="grid">
-            <!-- 1. 華人家庭 -->
-            <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=600')"></div>
+        body { 
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; 
+            margin: 0; background: var(--soft-bg); color: var(--text-main); line-height: 1.7; 
+        }
+
+        /* --- 導覽列 --- */
+                /* --- 導覽列 --- */
+        .navbar { 
+            background: var(--white); 
+            padding: 0.8rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05); 
+            position: sticky; 
+            top: 0; 
+            z-index: 2000; 
+        }
+        
+        .logo-area { display: flex; flex-direction: column; cursor: pointer; flex-shrink: 0; }
+        .logo-area h1 { margin: 0; color: var(--dark-blue); font-size: 1.5rem; letter-spacing: 4px; font-weight: 800; line-height: 1.1; }
+        .logo-area span { font-size: 0.75rem; color: var(--main-gold); letter-spacing: 1.5px; font-weight: 600; text-transform: uppercase; margin-top: 2px; }
+        
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .social-links { display: flex; gap: 15px; border-right: 1px solid #eee; padding-right: 20px; align-items: center; }
+        .social-links a { font-size: 1.1rem; transition: 0.3s; display: flex; align-items: center; }
+        .social-links a:hover { transform: translateY(-2px); opacity: 0.8; }
+
+        /* 各社群專屬品牌代表色 */
+        .social-links a.icon-blog { color: #e67e22; }      /* 方格子 Blog 暖橘色 */
+        .social-links a.icon-line { color: #06C755; }      /* LINE 官方綠色 */
+        .social-links a.icon-fb   { color: #1877F2; }      /* Facebook 官方藍色 */
+        .social-links a.icon-ig   { color: #E4405F; }      /* Instagram 官方粉紅 */
+        .social-links a.icon-th   { color: #101010; }      /* Threads 官方極致黑 */
+
+        .hamburger { cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; width: 26px; height: 16px; flex-shrink: 0; }
+        .hamburger span { display: block; width: 100%; height: 2px; background-color: var(--dark-blue); border-radius: 4px; }
+
+        .nav-overlay { 
+            position: fixed; top: 0; right: -100%; width: 100%; height: 100%; 
+            background: rgba(26, 42, 58, 0.98); z-index: 3000; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            transition: 0.5s cubic-bezier(0.77,0.2,0.05,1.0); 
+        }
+        .nav-overlay.active { right: 0; }
+        .nav-overlay a { color: white; text-decoration: none; font-size: 1.8rem; margin: 15px 0; font-weight: 300; letter-spacing: 4px; }
+        .nav-overlay a:hover { color: var(--main-gold); }
+        .close-btn { position: absolute; top: 25px; right: 35px; color: white; font-size: 3rem; cursor: pointer; }
+
+        /* 手機版專屬微調：避免擁擠 */
+        @media (max-width: 768px) {
+            .navbar { padding: 0.8rem 1rem; }
+            .logo-area h1 { font-size: 1.2rem; letter-spacing: 2px; }
+            .logo-area span { font-size: 0.65rem; letter-spacing: 1px; }
+            .nav-right { gap: 12px; }
+            .social-links { gap: 10px; padding-right: 12px; }
+            .social-links a { font-size: 1rem; }
+            .hamburger { width: 22px; height: 14px; }
+        }
+
+
+        /* --- Hero --- */
+        .hero { 
+            background: linear-gradient(rgba(26, 42, 58, 0.4), rgba(26, 42, 58, 0.6)), 
+                        url('https://images.unsplash.com/photo-1583422409516-2895a77efded?q=80&w=1600&auto=format&fit=crop'); 
+            background-size: cover; background-position: center; color: white; 
+            padding: 180px 20px; text-align: center; min-height: 600px; display: flex; align-items: center; justify-content: center;
+        }
+        .hero h2 { font-size: 3rem; margin-bottom: 20px; font-weight: 800; letter-spacing: 3px; }
+
+        /* --- 通用元件 --- */
+        .container { max-width: 1100px; margin: auto; }
+        .section-padding { padding: 100px 20px; }
+        .section-light { background: var(--soft-bg); }
+        .section-white { background: var(--white); }
+        .section-accent { background: var(--champagne); } 
+        
+        .section-title { text-align: center; margin-bottom: 70px; }
+        .section-title h2 { 
+            font-size: 2rem; position: relative; display: inline-block; 
+            padding-bottom: 20px; 
+            color: var(--dark-blue);
+        }
+        .section-title h2::after { 
+            content: ''; width: 50px; height: 2px; background: var(--main-gold); 
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); 
+        }
+
+        /* --- 卡片設計與網格修正 --- */
+        /* 適合對象專用網格：自動適應奇數卡片，並置頂對齊 */
+        .target-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 30px; 
+            align-items: start; 
+        }
+        
+        /* 當有五個項目時，讓最後一個卡片在寬螢幕下優雅排列 */
+        .target-grid > .card:nth-child(5) {
+            grid-column: span 2;
+            max-width: calc(50% - 15px);
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* 專業服務內容專用雙欄網格 */
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 30px; 
+            align-items: start; 
+        } 
+        
+        /* 一般網格 */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 30px; 
+            align-items: start; 
+        }
+
+        @media (max-width: 768px) { 
+            .target-grid { grid-template-columns: 1fr; } 
+            .target-grid > .card:nth-child(5) { grid-column: span 1; max-width: 100%; }
+            .services-grid { grid-template-columns: 1fr; } 
+        }
+
+        .card { 
+            background: var(--white); border-radius: 12px; overflow: hidden; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.4s; 
+            display: flex; flex-direction: column; height: auto; 
+        }
+        .card:hover { transform: translateY(-8px); }
+        .card-img { width: 100%; height: 240px; background-size: cover; background-position: center; flex-shrink: 0; }
+        .card-content { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-content h3 { color: var(--dark-blue); font-size: 1.3rem; margin-top: 0; margin-bottom: 12px; }
+        .service-intro { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; flex-grow: 1; }
+
+        .expand-btn {
+            background: none; border: 1px solid var(--main-gold); color: var(--main-gold);
+            padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: 600;
+            margin-top: auto; width: 100%; transition: 0.3s; display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 0.9rem;
+        }
+        .expand-btn:hover { background: var(--main-gold); color: white; }
+        
+        .details-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .card.active .details-content { max-height: 700px; margin-top: 20px; border-top: 1px dashed #eee; padding-top: 20px; }
+        .details-content ul { list-style: none; padding: 0; margin: 0; }
+        .details-content li { margin-bottom: 12px; display: flex; align-items: flex-start; font-size: 0.9rem; color: var(--text-main); }
+        .details-content li i { color: var(--main-gold); margin-right: 10px; margin-top: 5px; font-size: 0.8rem; }
+
+        /* --- 核心理念小方塊 --- */
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-top: 40px; }
+        .about-box {
+            background: var(--white); padding: 40px 30px; border-radius: 12px; text-align: center;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.08); 
+            transition: 0.3s; border: 1px solid transparent;
+        }
+        .about-box:hover { transform: translateY(-5px); border: 1px solid var(--main-gold); box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        .about-box i { font-size: 2.2rem; color: var(--main-gold); margin-bottom: 20px; display: block; }
+        .about-box h4 { color: var(--dark-blue); font-size: 1.2rem; margin-bottom: 15px; font-weight: 700; }
+        .about-box p { font-size: 0.9rem; color: var(--text-muted); margin: 0; line-height: 1.8; }
+
+        /* --- 為什麼選擇我們 --- */
+        .why-us-item h4 { font-size: 1.3rem; color: var(--dark-blue); margin-bottom: 15px; }
+        .why-us-item p { color: var(--text-main); max-width: 300px; margin: 0 auto; line-height: 1.8; font-size: 0.95rem; }
+
+        footer { background: #f9f9f9; text-align: center; padding: 60px 20px; color: var(--text-muted); border-top: 1px solid #eee; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-area" onclick="window.scrollTo(0,0)">
+        <h1>EURO LIVING</h1>
+        <span>Relocation & Lifestyle</span>
+    </div>
+    <div class="nav-right">
+        <div class="social-links">
+            <a href="https://vocus.cc/salon/698d65fffd897800013c734d" target="_blank" title="方格子沙龍部落格" class="icon-blog"><i class="fa-solid fa-blog"></i></a>
+            <a href="https://line.me/R/ti/p/@184ebyew" target="_blank" title="官方 LINE 諮詢" class="icon-line"><i class="fa-brands fa-line"></i></a>
+            <a href="https://www.facebook.com/share/1BBk4G2nhR/" target="_blank" title="Facebook" class="icon-fb"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/euroliving.tw" target="_blank" title="Instagram" class="icon-ig"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.threads.net/@euroliving.tw" target="_blank" title="Threads" class="icon-th"><i class="fa-brands fa-threads"></i></a>
+        </div>
+        <div class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<div id="myNav" class="nav-overlay">
+    <span class="close-btn" id="closeBtn">&times;</span>
+    <a href="#target-audience">適合對象</a>
+    <a href="#services">服務內容</a>
+    <a href="#about-section">核心理念</a>
+    <a href="#whyus-section">為什麼選擇我們</a>
+    <a href="#blog">最新專欄</a>
+    <a href="https://line.me/R/ti/p/@184ebyew" target="_blank" class="floating-line-btn" title="加官方 LINE 諮詢">
+    <i class="fa-brands fa-line"></i>
+</a>
+
+</div>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>讓您的西班牙生活輕鬆落地</h2>
+        <p>專業、誠信、在地的一站式安家支援服務</p>
+        <a href="mailto:info@euroliving.net" class="cta-btn" style="display:inline-block; background: var(--main-gold); color: white; padding: 18px 50px; text-decoration: none; border-radius: 50px; font-weight: bold; margin-top: 30px;">立即預約專家諮詢</a>
+    </div>
+</section>
+
+<section class="section-padding section-light" id="target-audience">
+    <div class="container">
+        <div class="section-title"><h2>適合這樣的您</h2></div>
+        <div class="target-grid">
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-img" style="background-image: url('https://images.pexels.com/photos/1128318/pexels-photo-1128318.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
                 <div class="card-content">
-                    <h3>華人家庭</h3>
-                    <p>為移居西班牙的家庭提供溫暖護航，專注於生活穩定與子女教育。</p>
-                    <button class="expand-btn" onclick="toggleDetails(this)">了解家庭支援 <i class="fas fa-chevron-down"></i></button>
+                    <h3>非營利移民</h3>
+                    <p class="service-intro">為移居家庭提供溫暖護航，專注於生活穩定、安全與優質教育資源對接。</p>
                     <div class="details-content">
                         <ul>
-                            <li><i class="fas fa-check"></i> 國際/私立學校申請諮詢與陪同</li>
-                            <li><i class="fas fa-check"></i> 長期租房/買房代看與合約審查</li>
-                            <li><i class="fas fa-check"></i> 陪同辦理住家登記與家庭居留</li>
+                            <li><i class="fas fa-check"></i> 國際/私立學校申請諮詢與陪同看校</li>
+                            <li><i class="fas fa-check"></i> 安全社區房源推薦與租賃契約法律審核</li>
+                            <li><i class="fas fa-check"></i> 家庭成員住家登記與醫療卡 (SIP) 辦理</li>
                         </ul>
                     </div>
+                    <button class="expand-btn">了解支援 <i class="fas fa-chevron-down"></i></button>
                 </div>
             </div>
-
-            <!-- 2. 留學生 (更新圖片) -->
-            <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1525921429573-056bd85e7737?q=80&w=600')"></div>
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-img" style="background-image: url('https://images.pexels.com/photos/1462630/pexels-photo-1462630.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
                 <div class="card-content">
                     <h3>留學生</h3>
-                    <p>排除求學路上的行政障礙，讓您在異國專注於學業與自我成長。</p>
-                    <button class="expand-btn" onclick="toggleDetails(this)">了解留學支援 <i class="fas fa-chevron-down"></i></button>
+                    <p class="service-intro">排除求學行政障礙，解決租房陷阱與居留難題，讓您在異國專注於自我成長。</p>
                     <div class="details-content">
                         <ul>
-                            <li><i class="fas fa-check"></i> 學生居留 (NIE) 初次/續卡全程辦理</li>
-                            <li><i class="fas fa-check"></i> 大學學歷對等與官方翻譯諮詢</li>
-                            <li><i class="fas fa-check"></i> 學生公寓/分租房間預約與簽約</li>
+                            <li><i class="fas fa-check"></i> 學生居留 (NIE) 初次、續卡與指紋預約</li>
+                            <li><i class="fas fa-check"></i> 安全區域學生公寓篩選與海外簽約協助</li>
+                            <li><i class="fas fa-check"></i> 銀行學生帳戶陪同開戶與手機網路申辦</li>
                         </ul>
                     </div>
+                    <button class="expand-btn">了解支援 <i class="fas fa-chevron-down"></i></button>
                 </div>
             </div>
-
-            <!-- 3. 數位遊牧 -->
-            <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-148441785559c-44c650dfe122?q=80&w=600')"></div>
+            <div class="card" onclick="toggleCard(this)">
+               <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=1000&auto=format&fit=crop')"></div>
+               <div class="card-content">
+                   <h3>同居移民 Pareja de hecho</h3>
+                   <p class="service-intro">在陌生的國度，我們陪著你與另一半攜手成家。不讓冗長的西班牙行政流程，磨消你們落地生活的喜悅。</p>
+                <div class="details-content">
+                    <ul>
+                        <li><i class="fas fa-check"></i> 繁複文件（單身證明、海牙認證）審查與翻譯把關</li>
+                        <li><i class="fas fa-check"></i> 官方公證人（Notario）或政府預約現場中西雙語陪同</li>
+                        <li><i class="fas fa-check"></i> 移民局居留申請與後續指紋按壓（TIE）全程追蹤</li>
+                   </ul>
+               </div>
+               <button class="expand-btn">了解支援 <i class="fas fa-chevron-down"></i></button>
+              </div>
+            </div> 
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-img" style="background-image: url('https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
                 <div class="card-content">
                     <h3>數位遊牧 / 工作者</h3>
-                    <p>快速解決落地庶務，銜接高品質地中海生活，讓遠端工作更順暢。</p>
-                    <button class="expand-btn" onclick="toggleDetails(this)">了解工作支援 <i class="fas fa-chevron-down"></i></button>
+                    <p class="service-intro">快速搞定行政落地，助您無縫銜接高品質地中海辦公生活。</p>
                     <div class="details-content">
                         <ul>
-                            <li><i class="fas fa-check"></i> 數位遊牧簽證 (DNV) 落地行政支援</li>
-                            <li><i class="fas fa-check"></i> 專業共享空間推薦與商務對接</li>
-                            <li><i class="fas fa-check"></i> 高速網路申辦與水電過戶代辦</li>
+                            <li><i class="fas fa-check"></i> 數位遊牧簽證 (DNV) 落地後 TIE 辦理</li>
+                            <li><i class="fas fa-check"></i> 專業 Coworking 資源推薦與商務對接</li>
+                            <li><i class="fas fa-check"></i> 水電瓦斯合約過戶與高速網路安裝</li>
                         </ul>
                     </div>
+                    <button class="expand-btn">了解支援 <i class="fas fa-chevron-down"></i></button>
+                </div>
+            </div>
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-img" style="background-image: url('https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
+                <div class="card-content">
+                    <h3>30+ 遊學生活體驗</h3>
+                    <p class="service-intro">專為成熟職場人、重返校園或人生轉換期設計的西班牙深度語言與生活體驗支援。</p>
+                    <div class="details-content">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 嚴選優質語言學校與文化短期課程諮詢</li>
+                            <li><i class="fas fa-check"></i> 成熟舒適的個人公寓或高品質房源篩選協助</li>
+                            <li><i class="fas fa-check"></i> 當地生活融入指引、社交網絡對接與日常必備行政支援</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn">了解支援 <i class="fas fa-chevron-down"></i></button>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 專業服務內容 (優化為 2x2 排版) -->
-<section class="section-white" id="services">
+<section class="section-padding section-white" id="services">
+    <div class="container">
+        <div class="section-title"><h2>專業服務內容</h2></div>
+        <div class="services-grid">
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-img" style="background-image: url('https://images.pexels.com/photos/5668858/pexels-photo-5668858.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
+                <div class="card-content">
+                    <h3>簽證 / 居留行政</h3>
+                    <p class="service-intro">精確準備每一份文件，告別西班牙緩慢且複雜的行政流程。</p>
+                    <div class="details-content">
+                        <ul>
+                            <li><i class="fas fa-circle-check"></i> 同居移民 Pareja de hecho 一站式全程代辦</li>
+                            <li><i class="fas fa-circle-check"></i> 居留證 / 居留許可辦理協助（提供律師合作方案 / 無律師方案）</li>
+                            <li><i class="fas fa-circle-check"></i> 居留證遞件預約（Cita Previa）與文件完整度審查</li>
+                            <li><i class="fas fa-circle-check"></i> 住家登記（Empadronamiento）預約與陪同繳件申請</li>
+                            <li><i class="fas fa-circle-check"></i> 移民局/警察局現場指紋按壓（TIE）與後續領卡全程陪同</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn">詳細項目 <i class="fas fa-chevron-down"></i></button>
+                </div>
+            </div>
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=600')"></div>
+                <div class="card-content">
+                    <h3>文件翻譯與認證</h3>
+                    <p class="service-intro">提供官方宣誓翻譯與學歷認證，確保您的文件具備法律效力。</p>
+                    <div class="details-content">
+                        <ul>
+                            <li><i class="fas fa-circle-check"></i> 專業中西、英西官方宣誓翻譯（Traducción Jurada）專業對接</li>
+                            <li><i class="fas fa-circle-check"></i> 外國文件海牙認證（Apostille）合規審查與把關</li>
+                            <li><i class="fas fa-circle-check"></i> 臺灣高中同等學歷教育認證（Homologación）申辦</li>
+                            <li><i class="fas fa-circle-check"></i> 臺灣大學學位與成績對等（Equivalencia）代辦</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn">詳細項目 <i class="fas fa-chevron-down"></i></button>
+                </div>
+            </div>
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-img" style="background-image: url('https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
+                <div class="card-content">
+                    <h3>海外安居住宿</h3>
+                    <p class="service-intro">代看房源、審查合約，讓您在踏入西班牙前就安頓好溫暖的家。</p>
+                    <div class="details-content">
+                        <ul>
+                            <li><i class="fas fa-circle-check"></i> 嚴選優質分租公寓、獨立套房等多元房源資訊推薦</li>
+                            <li><i class="fas fa-circle-check"></i> 專業人員實地代看與結構、環境視訊細節回報</li>
+                            <li><i class="fas fa-circle-check"></i> 西班牙本地租賃合約法律條款安全審核與過戶協助</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn">詳細項目 <i class="fas fa-chevron-down"></i></button>
+                </div>
+            </div>
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-img" style="background-image: url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
+                <div class="card-content">
+                    <h3>全方位落地支援</h3>
+                    <p class="service-intro">解決生活瑣事，包含銀行開戶、醫療保險與交通辦理，快速融入在地生活。</p>
+                    <div class="details-content">
+                        <ul>
+                            <li><i class="fas fa-circle-check"></i> 機場專車接送服務（可選專業車隊 / 中文安家專員現場陪同）</li>
+                            <li><i class="fas fa-circle-check"></i> 西班牙本地主流銀行開戶全程陪同與卡片申辦</li>
+                            <li><i class="fas fa-circle-check"></i> 適合居留申請之西班牙私人醫療保險諮詢與購買協助</li>
+                            <li><i class="fas fa-circle-check"></i> 當地行動電話卡申辦、交通卡及水電網路庶務開通</li>
+                            <li><i class="fas fa-circle-check"></i> 突發緊急事件支援（包含醫院就醫陪同口譯、警察局報案翻譯服務）</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn">詳細項目 <i class="fas fa-chevron-down"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding section-white" id="about-section">
     <div class="container">
         <div class="section-title">
-            <h2>專業服務內容</h2>
-            <p style="color: var(--text-muted); margin-top: 10px; margin-bottom: 60px;">全方位的在地行政與生活對接服務</p>
+            <h2>我們的核心理念</h2>
+            <p style="color: var(--text-muted); margin-top: -15px; font-size: 0.95rem;">不僅是代辦手續，更是在異國生活的溫度陪伴</p>
         </div>
         
-        <div class="services-grid">
-            <!-- 1. 簽證/居留 -->
+        <div class="about-grid">
+            <div class="about-box">
+                <i class="fas fa-fingerprint"></i>
+                <h4>非傳統代辦</h4>
+                <p>陪伴您面對語言與制度挑戰，是您在西班牙最誠信的夥伴。</p>
+            </div>
+            <div class="about-box">
+                <i class="fas fa-anchor"></i>
+                <h4>在地支援</h4>
+                <p>建立長期穩定支援系統，協助理解當地制度，給您真實安全感。</p>
+            </div>
+            <div class="about-box">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h4>有人在的精神</h4>
+                <p>最重要的不是冷冰冰的資訊，而是有人可以隨時回應的溫度。</p>
+            </div>
+            <div class="about-box">
+                <i class="fas fa-house-user"></i>
+                <h4>真正在地化</h4>
+                <p>透過專業引導，讓巴塞隆納或馬德里成為您真正的家。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding section-accent" id="whyus-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>為什麼選擇我們</h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 60px; text-align: center;">
+            <div class="why-us-item">
+                <i class="fas fa-map-marked-alt" style="font-size: 3.5rem; color: var(--main-gold); margin-bottom: 25px; display: block;"></i>
+                <h4>真正西班牙在地</h4>
+                <p>我們長期駐守當地，非遠端代辦，能即時處理任何突發狀況。</p>
+            </div>
+            <div class="why-us-item">
+                <i class="fas fa-user-check" style="font-size: 3.5rem; color: var(--main-gold); margin-bottom: 25px; display: block;"></i>
+                <h4>全程現場陪同</h4>
+                <p>拒絕雞同鴨講。專業人員全程陪同辦理手續，溝通無礙更有保障。</p>
+            </div>
+            <div class="why-us-item">
+                <i class="fas fa-gem" style="font-size: 3.5rem; color: var(--main-gold); margin-bottom: 25px; display: block;"></i>
+                <h4>您的長期後盾</h4>
+                <p>收費透明誠信，服務不僅限於落地，是您在歐生活的長久靠山。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding section-light" id="blog">
+    <div class="container">
+        <div class="section-title"><h2>最新專欄</h2></div>
+        <div class="grid">
             <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1554126807-6b10f6f6692a?q=80&w=600')"></div>
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600')"></div>
                 <div class="card-content">
-                    <h3>簽證 / 居留</h3>
-                    <button class="expand-btn" onclick="toggleDetails(this)">詳細項目 <i class="fas fa-chevron-down"></i></button>
-                    <div class="details-content">
-                        <ul>
-                            <li><i class="fas fa-circle-check"></i> NIE / TIE 指紋預約與初次辦理</li>
-                            <li><i class="fas fa-circle-check"></i> 學生居留續卡 (Prórroga)</li>
-                        </ul>
-                    </div>
+                    <h3>西班牙落地必備攻略</h3>
+                    <p class="service-intro">解析方格子沙龍最受歡迎文章！全面拆解 2026 居留、住家登記與最新行政流程，教你如何有效避開常見退件陷阱。</p>
+                    </p>
+                    <a href="https://vocus.cc/salon/698d65fffd897800013c734d" target="_blank" class="expand-btn">閱讀專欄文章 <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
             </div>
-
-            <!-- 2. 文件認證 -->
             <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1589330273594-fade1ee91647?q=80&w=600')"></div>
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1543731068-7e0f5beff43a?q=80&w=600')"></div>
                 <div class="card-content">
-                    <h3>文件認證</h3>
-                    <button class="expand-btn" onclick="toggleDetails(this)">詳細項目 <i class="fas fa-chevron-down"></i></button>
-                    <div class="details-content">
-                        <ul>
-                            <li><i class="fas fa-circle-check"></i> 學歷對等 (Homologación) 申請</li>
-                            <li><i class="fas fa-circle-check"></i> 官方宣誓翻譯 (Traductor Jurado)</li>
-                        </ul>
-                    </div>
+                    <h3>在地生活與移居指南</h3>
+                    <p class="service-intro">從巴塞隆納到馬德里的第一手觀察。分享真實的西班牙文化交融、日常租房細節、以及建立長期歐陸穩定生活的心路歷程。</p>
+                    </p>
+                    <a href="https://vocus.cc/salon/698d65fffd897800013c734d" target="_blank" class="expand-btn">閱讀專欄文章 <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
             </div>
-
-            <!-- 3. 住宿安排 -->
-            <div class="card" id="housing">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=600')"></div>
+            
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=600&auto=format&fit=crop')"></div>
                 <div class="card-content">
-                    <h3>住宿安排</h3>
-                    <button class="expand-btn" onclick="toggleDetails(this)">詳細項目 <i class="fas fa-chevron-down"></i></button>
-                    <div class="details-content">
-                        <ul>
-                            <li><i class="fas fa-circle-check"></i> 嚴選房源現場實地代看與錄影</li>
-                            <li><i class="fas fa-circle-check"></i> 租賃合約條款審查與風險提示</li>
-                        </ul>
-                    </div>
+                    <h3>看懂西班牙行政潛規則</h3>
+                    <p class="service-intro">為什麼有些人的居留總是秒過，有些人卻卡在審查地獄？那些承辦人員不告訴你的關鍵眉角與避坑指南，一次幫你完整解密！</p>
+                    <a href="https://vocus.cc/article/6a101e1ffd897800017c8f6c" target="_blank" class="expand-btn">揭密生存真相 <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
             </div>
-
-            <!-- 4. 落地支援 -->
+        
             <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1521791136364-798a7bc0d26e?q=80&w=600')"></div>
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1512757776214-26d36777b513?q=80&w=600&auto=format&fit=crop')"></div>
                 <div class="card-content">
-                    <h3>落地支援</h3>
-                    <button class="expand-btn" onclick="toggleDetails(this)">詳細項目 <i class="fas fa-chevron-down"></i></button>
-                    <div class="details-content">
-                        <ul>
-                            <li><i class="fas fa-circle-check"></i> 銀行開戶陪同 (含無居留開戶)</li>
-                            <li><i class="fas fa-circle-check"></i> 當地水、電、瓦斯合約變更</li>
-                        </ul>
-                    </div>
+                    <h3>移居歐陸的理想與現實</h3>
+                    <p class="service-intro">別讓浪漫的幻想變成落地的驚嚇！最真實的西班牙生活成本、居住陷阱與文化衝擊大公開，出發前你必須知道的生存底牌。</p>
+                    <a href="https://vocus.cc/article/6a101fa9fd897800017cf9c1" target="_blank" class="expand-btn">點擊閱讀全文 <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.pexels.com/photos/6469/red-hands-woman-creative.jpg?auto=compress&cs=tinysrgb&w=600')"></div>
+                <div class="card-content">
+                    <h3>西班牙居留必看</h3>
+                    <p class="service-intro">了解 2026 最新行政流程與文件細節，避開常見的申請誤區。</p>
+                    </p>
+                    <a href="https://www.instagram.com/p/DXD595JAVna/" target="_blank" class="expand-btn">閱讀原文 <i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.pexels.com/photos/3184423/pexels-photo-3184423.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
+                <div class="card-content">
+                    <h3>服務核心精神</h3>
+                    <p class="service-intro">深度解析 Euro Living 的在地支援溫度，為什麼我們能成為您最可靠的後盾。</p>
+                    </p>
+                    <a href="https://www.threads.net/@euroliving.tw/post/DXF1hbDD3yM" target="_blank" class="expand-btn">閱讀原文 <i class="fab fa-threads"></i></a>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<footer>
+    <p>&copy; 2026 Euro Living 歐洲安居家 | Spain Relocation Specialist</p>
+    <p>Email: info@euroliving.net</p>
+</footer>
+
+<script>
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const myNav = document.getElementById('myNav');
+
+    hamburgerBtn.onclick = () => myNav.classList.add('active');
+    closeBtn.onclick = () => myNav.classList.remove('active');
+    document.querySelectorAll('.nav-overlay a').forEach(a => {
+        a.onclick = () => myNav.classList.remove('active');
+    });
+
+    function toggleCard(cardElement) {
+        if (event.target.closest('a')) return;
+        cardElement.classList.toggle('active');
+        const btn = cardElement.querySelector('.expand-btn');
+        if (btn && btn.tagName.toLowerCase() !== 'a') {
+            const isExpanded = cardElement.classList.contains('active');
+            const originalText = cardElement.closest('section').id === 'target-audience' ? '了解支援' : '詳細項目';
+            btn.innerHTML = isExpanded ? `收起細節 <i class="fas fa-chevron-up"></i>` : `${originalText} <i class="fas fa-chevron-down"></i>`;
+        }
+    }
